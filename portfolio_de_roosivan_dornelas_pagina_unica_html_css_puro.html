@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>ROOSIVAN DORNELAS — Portfólio (Página Única)</title>
+  <meta name="description" content="Portfólio pessoal (CV online) de ROOSIVAN DORNELAS. Formação em ADS, cursando Ciências de Dados. Contato, formação, idiomas e projetos." />
+  <style>
+    /*
+      ======= ESTILOS GERAIS =======
+      - Somente CSS puro (sem Bootstrap/frameworks)
+      - Tipografia limpa e layout responsivo
+      - Menu fixo visível em todas as áreas (evita o uso do Voltar do navegador)
+      - Rolagem suave entre links internos
+    */
+    :root {
+      --bg: #0f172a;          /* azul-escuro */
+      --panel: #111827;       /* cinza-azulado */
+      --text: #e5e7eb;        /* cinza claro */
+      --muted: #9ca3af;       /* cinza médio */
+      --brand: #22d3ee;       /* ciano */
+      --accent: #f59e0b;      /* âmbar */
+      --ok: #34d399;          /* verde */
+      --danger: #fb7185;      /* rosa */
+      --shadow: 0 10px 30px rgba(0,0,0,.35);
+      --radius: 18px;
+      --maxw: 1100px;
+    }
+
+    html {
+      scroll-behavior: smooth; /* rolagem suave ao clicar no menu */
+    }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, Ubuntu, Cantarell, Noto Sans, Helvetica, Arial, "Apple Color Emoji", "Segoe UI Emoji";
+      color: var(--text);
+      background: radial-gradient(1000px 500px at 10% -10%, #0b1025 0%, var(--bg) 60%),
+                  radial-gradient(800px 400px at 120% 10%, #0b1a2a 0%, var(--bg) 60%),
+                  var(--bg);
+      line-height: 1.6;
+    }
+
+    /* ======= NAVEGAÇÃO FIXA ======= */
+    .topbar {
+      position: sticky; /* mantém o menu sempre visível no topo */
+      top: 0;
+      z-index: 10;
+      background: rgba(17,24,39,.85);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid rgba(255,255,255,.06);
+    }
+    .nav {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: .6rem 1rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+    }
+    .brand {
+      font-weight: 800;
+      letter-spacing: .5px;
+    }
+    .brand span {
+      color: var(--brand);
+    }
+    .menu {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .6rem .8rem;
+    }
+    .menu a {
+      text-decoration: none;
+      color: var(--text);
+      font-weight: 600;
+      padding: .5rem .8rem;
+      border-radius: 999px;
+      border: 1px solid transparent;
+      transition: transform .15s ease, background .2s ease, border-color .2s ease;
+    }
+    .menu a:hover,
+    .menu a:focus {
+      background: rgba(34,211,238,.1);
+      border-color: rgba(34,211,238,.25);
+      transform: translateY(-1px);
+      outline: none;
+    }
+
+    /* ======= SEÇÕES ======= */
+    section {
+      max-width: var(--maxw);
+      margin: 0 auto;
+      padding: 5rem 1rem 4rem;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr .8fr;
+      gap: 2rem;
+      align-items: center;
+    }
+    .card {
+      background: linear-gradient(180deg, rgba(255,255,255,.03), rgba(255,255,255,.015));
+      border: 1px solid rgba(255,255,255,.06);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 1.2rem;
+    }
+    .hero h1 { font-size: clamp(1.8rem, 2.8vw, 2.6rem); margin: 0 0 .3rem; }
+    .hero p.lead { color: var(--muted); margin: 0 0 1.2rem; }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .35rem .6rem;
+      border-radius: 999px;
+      background: rgba(245,158,11,.12);
+      color: #fde68a;
+      font-size: .8rem;
+      font-weight: 700;
+      border: 1px solid rgba(245,158,11,.25);
+    }
+
+    .grid {
+      display: grid;
+      gap: 1rem;
+    }
+
+    .two { grid-template-columns: repeat(2, minmax(0,1fr)); }
+    .three { grid-template-columns: repeat(3, minmax(0,1fr)); }
+
+    .kpi { font-weight: 700; font-size: .95rem; color: var(--muted); }
+
+    /* Listas bonitinhas */
+    .list {
+      display: grid;
+      gap: .6rem;
+      padding-left: 1.1rem;
+    }
+    .list li { margin-left: .4rem; }
+
+    /* Cards de projetos */
+    .project {
+      display: grid;
+      gap: .6rem;
+      padding: 1rem;
+      border-radius: var(--radius);
+      border: 1px solid rgba(255,255,255,.06);
+      background: rgba(255,255,255,.03);
+      transition: transform .15s ease, border-color .2s ease, background .2s ease;
+      text-decoration: none; color: var(--text);
+    }
+    .project:hover { transform: translateY(-2px); border-color: rgba(34,211,238,.35); background: rgba(34,211,238,.06); }
+    .project h3 { margin: .2rem 0; }
+    .project p { color: var(--muted); margin: 0; }
+
+    /* Formulário (visual) */
+    form { display: grid; gap: .9rem; }
+    label { font-weight: 700; }
+    input, textarea {
+      width: 100%;
+      padding: .9rem 1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.12);
+      background: rgba(255,255,255,.04);
+      color: var(--text);
+      outline: none;
+      transition: border-color .2s ease, background .2s ease, box-shadow .2s ease;
+    }
+    input:focus, textarea:focus { border-color: rgba(34,211,238,.5); box-shadow: 0 0 0 3px rgba(34,211,238,.2); }
+    textarea { min-height: 160px; resize: vertical; }
+    .btn {
+      justify-self: start;
+      cursor: pointer;
+      font-weight: 800;
+      padding: .8rem 1.1rem;
+      border-radius: 12px;
+      border: 1px solid rgba(255,255,255,.15);
+      background: linear-gradient(180deg, rgba(34,211,238,.25), rgba(34,211,238,.15));
+      color: var(--text);
+      transition: transform .15s ease, filter .2s ease, background .2s ease;
+    }
+    .btn:hover { transform: translateY(-1px); filter: brightness(1.08); }
+
+    /* Rodapé */
+    footer { text-align: center; color: var(--muted); padding: 2rem 1rem 4rem; }
+
+    /* ======= RESPONSIVIDADE ======= */
+    @media (max-width: 900px) {
+      .hero { grid-template-columns: 1fr; }
+    }
+    @media (max-width: 700px) {
+      .two { grid-template-columns: 1fr; }
+      .three { grid-template-columns: 1fr; }
+      .nav { flex-wrap: wrap; }
+    }
+  </style>
+</head>
+<body>
+  <!--
+    ============================
+    Portfólio pessoal — Página única
+    Autor: ROOSIVAN DORNELAS
+    Tecnologias: HTML + CSS puro (sem frameworks)
+    Navegação: links internos (#id) — menu fixo no topo
+    Objetivo: CV online, projetos e formulário de contato (apenas visual)
+    ============================
+  -->
+
+  <!-- ======= MENU FIXO (visível sempre) ======= -->
+  <header class="topbar" aria-label="Barra de navegação principal">
+    <nav class="nav" role="navigation">
+      <div class="brand" aria-label="Marca do site">
+        <span>ROOSIVAN</span> DORNELAS
+      </div>
+      <div class="menu" aria-label="Menu de seções internas">
+        <!-- Quatro (ou mais) links internos -->
+        <a href="#inicio">Início</a>
+        <a href="#sobre">Sobre mim</a>
+        <a href="#formacao">Formação</a>
+        <a href="#idiomas">Idiomas</a>
+        <a href="#portfolio">Portfólio</a>
+        <a href="#contato">Contato</a>
+      </div>
+    </nav>
+  </header>
+
+  <!-- ======= INÍCIO / HERO ======= -->
+  <section id="inicio" aria-labelledby="titulo-inicio">
+    <div class="hero">
+      <div class="card">
+        <span class="badge" aria-label="Status acadêmico">Cursando Ciências de Dados</span>
+        <h1 id="titulo-inicio">Olá! Sou ROOSIVAN DORNELAS</h1>
+        <p class="lead">Formado em <strong>Análise e Desenvolvimento de Sistemas</strong> e atualmente cursando <strong>Ciências de Dados</strong>. Gosto de praticar esportes e aplicar tecnologia para resolver problemas reais.</p>
+        <div class="grid two">
+          <div class="card">
+            <div class="kpi">Foco atual</div>
+            <ul class="list">
+              <li>Modelagem e análise de dados</li>
+              <li>Desenvolvimento web com HTML & CSS puros</li>
+              <li>Boas práticas de acessibilidade</li>
+            </ul>
+          </div>
+          <div class="card">
+            <div class="kpi">Hobbies</div>
+            <ul class="list">
+              <li>Praticar esportes</li>
+              <li>Leitura sobre tecnologia</li>
+              <li>Projetos pessoais</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <aside class="card" aria-label="Resumo rápido">
+        <h2 style="margin-top:0">Resumo</h2>
+        <ul class="list">
+          <li><strong>Nome:</strong> ROOSIVAN DORNELAS</li>
+          <li><strong>Área:</strong> ADS → Data Science</li>
+          <li><strong>Base:</strong> Brasil</li>
+          <li><strong>Contato:</strong> roosivand@gmail.com</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ======= SOBRE MIM ======= -->
+  <section id="sobre" aria-labelledby="titulo-sobre">
+    <div class="grid two">
+      <article class="card">
+        <h2 id="titulo-sobre">Sobre mim</h2>
+        <p>
+          Sou profissional com formação em <strong>Análise e Desenvolvimento de Sistemas</strong> e atualmente estudante de <strong>Ciências de Dados</strong>. Tenho interesse em transformar dados em decisões e criar experiências digitais simples e eficientes. Fora da tecnologia, gosto de <strong>praticar esportes</strong>, o que me ajuda a manter disciplina, foco e trabalho em equipe.
+        </p>
+        <p>
+          Busco oportunidades para colaborar em projetos de visualização, análise e organização de dados, além de desenvolvimento front-end com HTML e CSS puros.
+        </p>
+      </article>
+      <aside class="card">
+        <h3>Competências-chave</h3>
+        <ul class="list">
+          <li>HTML semântico e CSS moderno</li>
+          <li>Versionamento com Git</li>
+          <li>Noções de estatística e EDA</li>
+          <li>Comunicação e trabalho em equipe</li>
+        </ul>
+      </aside>
+    </div>
+  </section>
+
+  <!-- ======= FORMAÇÃO ======= -->
+  <section id="formacao" aria-labelledby="titulo-formacao">
+    <div class="grid two">
+      <div class="card">
+        <h2 id="titulo-formacao">Formação Educacional</h2>
+        <ul class="list">
+          <li><strong>Análise e Desenvolvimento de Sistemas</strong> — Concluído</li>
+          <li><strong>Ciências de Dados</strong> — Em andamento</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Cursos e tópicos de interesse</h3>
+        <ul class="list">
+          <li>Fundamentos de Estatística</li>
+          <li>Limpeza e preparação de dados</li>
+          <li>Dashboards e visualização</li>
+          <li>Boas práticas de UI/UX</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= IDIOMAS ======= -->
+  <section id="idiomas" aria-labelledby="titulo-idiomas">
+    <div class="grid two">
+      <div class="card">
+        <h2 id="titulo-idiomas">Idiomas</h2>
+        <ul class="list">
+          <li>Português — Nativo</li>
+          <li>Inglês — Intermediário</li>
+          <li>Espanhol — Básico</li>
+        </ul>
+      </div>
+      <div class="card">
+        <h3>Como pratico</h3>
+        <ul class="list">
+          <li>Leitura de documentação técnica</li>
+          <li>Consumo de conteúdo em vídeo e artigos</li>
+          <li>Conversação no dia a dia</li>
+        </ul>
+      </div>
+    </div>
+  </section>
+
+  <!-- ======= PORTFÓLIO ======= -->
+  <section id="portfolio" aria-labelledby="titulo-portfolio">
+    <h2 id="titulo-portfolio">Portfólio / Projetos</h2>
+    <!--
+      Observação: Os links abaixo são exemplos. Substitua pelos seus repositórios/URLs quando publicar.
+      Mantidos como âncoras internas/externas opcionais.
+    -->
+    <div class="grid three">
+      <a class="project" href="#" aria-label="Projeto 1">
+        <h3>Landing Page HTML+CSS</h3>
+        <p>Layout responsivo, sem JS, com foco em acessibilidade.</p>
+      </a>
+      <a class="project" href="#" aria-label="Projeto 2">
+        <h3>Dashboard Estático</h3>
+        <p>Estrutura semântica para gráficos incorporados (imagens).</p>
+      </a>
+      <a class="project" href="#" aria-label="Projeto 3">
+        <h3>Currículo Online</h3>
+        <p>Página única com navegação por âncoras internas.</p>
+      </a>
+    </div>
+  </section>
+
+  <!-- ======= CONTATO ======= -->
+  <section id="contato" aria-labelledby="titulo-contato">
+    <div class="grid two">
+      <div class="card">
+        <h2 id="titulo-contato">Contato</h2>
+        <!--
+          Formulário visual (sem back-end). Campos solicitados no enunciado:
+          - nome: ROOSIVAN DORNELAS
+          - email: roosivand@gmail.com
+          - mensagem
+          Dica: ao publicar, você pode conectar este formulário a um serviço de formulário gratuito (Netlify Forms, Formspree etc.)
+        -->
+        <form action="#" method="post">
+          <div>
+            <label for="nome">Nome</label>
+            <input id="nome" name="nome" type="text" placeholder="ROOSIVAN DORNELAS" required />
+          </div>
+          <div>
+            <label for="email">E-mail</label>
+            <input id="email" name="email" type="email" placeholder="roosivand@gmail.com" required />
+          </div>
+          <div>
+            <label for="mensagem">Mensagem</label>
+            <textarea id="mensagem" name="mensagem" placeholder="Escreva sua mensagem"></textarea>
+          </div>
+          <button class="btn" type="submit" aria-label="Enviar (apenas visual)">Enviar</button>
+        </form>
+      </div>
+      <aside class="card">
+        <h3>Outros canais</h3>
+        <ul class="list">
+          <li><a href="#inicio">Voltar ao topo (Início)</a></li>
+          <li><a href="#portfolio">Ver projetos</a></li>
+          <li><a href="#sobre">Conhecer mais sobre mim</a></li>
+        </ul>
+        <p class="kpi">* Os links acima ajudam a navegação interna sem depender do botão VOLTAR do navegador.</p>
+      </aside>
+    </div>
+  </section>
+
+  <footer>
+    © <span id="ano">2025</span> — ROOSIVAN DORNELAS. Página única HTML + CSS.
+  </footer>
+
+  <!-- Pequena melhoria de acessibilidade/UX (sem JS adicional): atualiza o ano com HTML puro? Não; manter fixo em 2025 para cumprir regra "HTML+CSS apenas". -->
+</body>
+</html>
